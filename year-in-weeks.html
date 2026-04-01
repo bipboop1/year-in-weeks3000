@@ -32,7 +32,6 @@
   .year-label { font-size: 28px; font-weight: 500; margin: 0 0 6px; }
   .sub { font-size: 14px; color: var(--text-secondary); margin: 0 0 1.75rem; }
 
-  /* Progress bar with quarter markers */
   .bar-outer {
     position: relative;
     margin-bottom: 2rem;
@@ -49,7 +48,6 @@
   }
   .bar { height: 100%; border-radius: 4px; background: #1D9E75; position: relative; z-index: 1; }
 
-  /* Quarter tick marks on the bar */
   .q-tick {
     position: absolute;
     top: -3px;
@@ -69,7 +67,59 @@
     font-family: var(--font);
   }
 
-  /* Grid */
+  /* Toggle */
+  .grid-wrap {
+    position: relative;
+  }
+  .toggle-side {
+    position: absolute;
+    top: 20px;
+    right: -38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    user-select: none;
+  }
+  .toggle-label {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.25);
+    transition: color 0.2s;
+    line-height: 1;
+  }
+  .toggle-label.active {
+    color: rgba(255,255,255,0.7);
+  }
+  .toggle-track {
+    width: 14px;
+    height: 26px;
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 7px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-track.season-mode {
+    background: rgba(255,255,255,0.12);
+  }
+  .toggle-thumb {
+    position: absolute;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 5px;
+    transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s;
+    top: 2px;
+  }
+  .toggle-track.season-mode .toggle-thumb {
+    top: 14px;
+    background: rgba(255,255,255,0.85);
+  }
+
   .grid { display: flex; flex-direction: row; gap: 6px; padding-top: 20px; }
   .col { display: flex; flex-direction: column; gap: 6px; }
 
@@ -103,51 +153,50 @@
   }
   .week:hover .tooltip { display: block; }
 
-  .stats { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 1.5rem 0 0; }
+  .stats { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 1.5rem 0 0; height: 62px; }
   .stat { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
   .dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
 
-  .centered {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+  .centered { display: flex; flex-direction: column; align-items: center; }
 
   /* Monthly grid */
   .month-grid-wrap { margin-top: 3rem; }
-  .month-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 0;
-  }
+  .month-grid { display: flex; flex-direction: row; gap: 0; }
   .month-col {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: flex-start;
+    display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
     padding: 0 7px 0 0;
     border-right: 1px solid rgba(255,255,255,0.07);
     margin-right: 7px;
   }
-  .month-col:last-child {
-    border-right: none;
-    margin-right: 0;
-  }
+  .month-col:last-child { border-right: none; margin-right: 0; }
   .month-col.quarter-end {
     border-right: 1px solid rgba(255,255,255,0.22);
-    margin-right: 10px;
-    padding-right: 10px;
+    margin-right: 10px; padding-right: 10px;
   }
   .month-col-label {
-    font-size: 10px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    letter-spacing: 0.04em;
-    margin-bottom: 4px;
-    height: 14px;
-    line-height: 14px;
+    font-size: 10px; font-weight: 500; color: var(--text-secondary);
+    letter-spacing: 0.04em; margin-bottom: 4px; height: 14px; line-height: 14px;
   }
   .month-col-label.future-label { opacity: 0.35; }
+
+  /* Month grid toggle */
+  .month-grid-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 0;
+  }
+  .month-toggle-side {
+    position: absolute;
+    right: -38px;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    user-select: none;
+  }
 </style>
 </head>
 <body>
@@ -159,24 +208,42 @@
     <div class="bar-wrap" id="bar-wrap">
       <div class="bar" id="progress-bar"></div>
     </div>
-    <!-- Quarter ticks injected by JS -->
   </div>
 
   <div class="centered">
-    <div class="grid" id="grid"></div>
+    <div class="grid-wrap">
+      <div class="grid" id="grid"></div>
+      <div class="toggle-side" id="toggle-side">
+        <span class="toggle-label active" id="lbl-month">Month</span>
+        <div class="toggle-track" id="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+        <span class="toggle-label" id="lbl-season">Season</span>
+      </div>
+    </div>
     <div class="stats" id="stats"></div>
     <div class="month-grid-wrap">
-      <div class="month-grid" id="month-grid"></div>
+      <div class="month-grid-header">
+        <div class="month-grid" id="month-grid"></div>
+        <div class="month-toggle-side">
+          <span class="toggle-label active" id="lbl-no-nums">#</span>
+          <div class="toggle-track" id="month-toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+          <span class="toggle-label" id="lbl-nums">##</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-// Date is fetched from the OS via new Date() — not hardcoded
 const now = new Date();
 const year = now.getFullYear();
+const currentMonth = now.getMonth();
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
+// Month colors
 const MONTH_COLORS = [
   '#5B9BD5','#4ABFB0','#6DC26A','#A8CC44',
   '#E8C040','#F0943A','#E85848','#C44888',
@@ -186,6 +253,34 @@ const MONTH_COLORS_FUTURE = MONTH_COLORS.map(c => {
   const r = parseInt(c.slice(1,3),16), g = parseInt(c.slice(3,5),16), b = parseInt(c.slice(5,7),16);
   return `rgba(${r},${g},${b},0.15)`;
 });
+
+// Season colors: Spring, Summer, Autumn, Winter
+const SEASON_NAMES = ['Spring', 'Summer', 'Autumn', 'Winter'];
+const SEASON_COLORS      = ['#B8D96A', '#F0C040', '#D4622A', '#6AAEE2'];
+const SEASON_COLORS_FUTURE = SEASON_COLORS.map(c => {
+  const r = parseInt(c.slice(1,3),16), g = parseInt(c.slice(3,5),16), b = parseInt(c.slice(5,7),16);
+  return `rgba(${r},${g},${b},0.15)`;
+});
+
+
+// Season boundaries (month, day) for Northern Hemisphere
+// Spring starts Mar 20, Summer Jun 21, Autumn Sep 22, Winter Dec 21
+const SEASON_STARTS = [
+  { month: 2, day: 20 }, // Spring
+  { month: 5, day: 21 }, // Summer
+  { month: 8, day: 22 }, // Autumn
+  { month: 11, day: 21 }, // Winter
+];
+
+function getSeason(date) {
+  // Returns 0=Spring, 1=Summer, 2=Autumn, 3=Winter
+  const m = date.getMonth(), d = date.getDate();
+  if (m < 2 || (m === 2 && d < 20)) return 3; // Winter
+  if (m < 5 || (m === 5 && d < 21)) return 0; // Spring
+  if (m < 8 || (m === 8 && d < 22)) return 1; // Summer
+  if (m < 11 || (m === 11 && d < 21)) return 2; // Autumn
+  return 3; // Winter
+}
 
 function getWeekNum(d) {
   const u = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -208,24 +303,16 @@ const total = getWeeksInYear(year);
 const cur = getWeekNum(now);
 const ROWS = 4;
 
-// Season label weeks — first week containing each solstice/equinox
-// Spring: Mar 20, Summer: Jun 21, Autumn: Sep 22, Winter: Dec 21
-const SEASONS = [
-  { name: 'Spring', month: 2, day: 20 },
-  { name: 'Summer', month: 5, day: 21 },
-  { name: 'Autumn', month: 8, day: 22 },
-  { name: 'Winter', month: 11, day: 21 },
-];
-const seasonLabelWeeks = new Map(); // week# -> season name
-SEASONS.forEach(({ name, month, day }) => {
+// Season label weeks (for grid labels)
+const seasonLabelWeeks = new Map();
+SEASON_STARTS.forEach(({ month, day }, i) => {
   const date = new Date(year, month, day);
   const w = getWeekNum(date);
-  seasonLabelWeeks.set(w, name);
+  seasonLabelWeeks.set(w, SEASON_NAMES[i]);
 });
 
-// Find the first week of each Q (for the bar markers)
-// Q starts at months 0, 3, 6, 9 — find first week whose Monday is in that month
-const qStartWeeks = {}; // q -> week number
+// Quarter start weeks (for progress bar ticks)
+const qStartWeeks = {};
 for (let w = 1; w <= total; w++) {
   const start = weekStart(year, w);
   if (start.getFullYear() !== year) continue;
@@ -238,12 +325,10 @@ const barOuter = document.querySelector('.bar-outer');
 [2, 3, 4].forEach(q => {
   if (!qStartWeeks[q]) return;
   const pct = (qStartWeeks[q] - 1) / total * 100;
-
   const tick = document.createElement('div');
   tick.className = 'q-tick';
   tick.style.left = pct + '%';
   barOuter.querySelector('.bar-wrap').appendChild(tick);
-
   const lbl = document.createElement('div');
   lbl.className = 'q-tick-label';
   lbl.style.left = pct + '%';
@@ -251,146 +336,222 @@ const barOuter = document.querySelector('.bar-outer');
   barOuter.appendChild(lbl);
 });
 
-// Build weeks
+// Build week metadata
 const weeks = [];
 for (let w = 1; w <= total; w++) {
   const start = weekStart(year, w);
   const end = new Date(start); end.setDate(end.getDate() + 6);
   const m1 = start.getMonth(), m2 = end.getMonth();
   const blend = m1 !== m2 ? end.getDate() / 7 : 0;
-  const showQ = seasonLabelWeeks.has(w) ? seasonLabelWeeks.get(w) : null;
-  weeks.push({ w, start, end, m1, m2, blend, showQ });
+  const seasonLabel = seasonLabelWeeks.has(w) ? seasonLabelWeeks.get(w) : null;
+
+  // Dominant season: count days per season across the 7 days of the week
+  const seasonDays = [0, 0, 0, 0];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start); d.setDate(d.getDate() + i);
+    seasonDays[getSeason(d)]++;
+  }
+  const dominantSeason = seasonDays.indexOf(Math.max(...seasonDays));
+
+  weeks.push({ w, start, end, m1, m2, blend, seasonLabel, dominantSeason });
 }
 
-const grid = document.getElementById('grid');
-const numCols = Math.ceil(total / ROWS);
+// --- Grid rendering ---
+let modeSeason = false;
 
-for (let c = 0; c < numCols; c++) {
-  const col = document.createElement('div');
-  col.className = 'col';
-  weeks.slice(c * ROWS, c * ROWS + ROWS).forEach(({ w, start, end, m1, m2, blend, showQ }) => {
-    const el = document.createElement('div');
-    el.className = 'week';
-    const isPast = w < cur, isCur = w === cur, isFut = w > cur;
-    let bg;
+function getWeekBg(week, season) {
+  const { w, m1, m2, blend, dominantSeason } = week;
+  const isPast = w < cur, isCur = w === cur, isFut = w > cur;
 
+  if (season) {
+    const col = isFut ? SEASON_COLORS_FUTURE[dominantSeason] : SEASON_COLORS[dominantSeason];
+    return { bg: col, opacity: isPast ? '0.7' : '1' };
+  } else {
     if (isFut) {
       const c1 = MONTH_COLORS_FUTURE[m1], c2 = MONTH_COLORS_FUTURE[m2 % 12];
-      bg = blend > 0
+      const bg = blend > 0
         ? `linear-gradient(135deg, ${c1} ${Math.round((1-blend)*100)}%, ${c2} ${Math.round((1-blend)*100)}%)`
         : c1;
-      el.classList.add('future');
+      return { bg, opacity: '1' };
     } else {
       const base1 = MONTH_COLORS[m1], base2 = MONTH_COLORS[m2 % 12];
-      bg = blend > 0
+      const bg = blend > 0
         ? `linear-gradient(135deg, ${base1} ${Math.round((1-blend)*100)}%, ${base2} ${Math.round((1-blend)*100)}%)`
         : base1;
-      if (isPast) { el.classList.add('past'); el.style.opacity = '0.75'; }
-      if (isCur) el.classList.add('current');
+      return { bg, opacity: isPast ? '0.75' : '1' };
     }
-    el.style.background = bg;
-    if (isCur) el.textContent = w;
-
-    if (showQ) {
-      const tag = document.createElement('span');
-      tag.className = 'q-tag';
-      tag.textContent = showQ;
-      el.appendChild(tag);
-    }
-
-    const tip = document.createElement('div');
-    tip.className = 'tooltip';
-    tip.textContent = 'Wk ' + w + ' · ' + MONTHS[start.getMonth()] + ' ' + start.getDate() + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getDate();
-    el.appendChild(tip);
-    col.appendChild(el);
-  });
-  grid.appendChild(col);
+  }
 }
 
-// Legend — two rows of 6 months; future months are greyed out
-const stats = document.getElementById('stats');
-const currentMonth = now.getMonth();
-[0, 6].forEach(offset => {
-  const row = document.createElement('div');
-  row.style.cssText = 'display:flex; gap:14px; width:100%;';
-  MONTHS.slice(offset, offset + 6).forEach((m, j) => {
-    const i = offset + j;
-    const isFutureMonth = i > currentMonth;
-    const s = document.createElement('div'); s.className = 'stat';
-    const d = document.createElement('div'); d.className = 'dot';
-    d.style.background = MONTH_COLORS[i];
-    if (isFutureMonth) d.style.opacity = '0.35';
-    const span = document.createElement('span');
-    span.textContent = m;
-    if (isFutureMonth) span.style.opacity = '0.35';
-    s.appendChild(d); s.appendChild(span); row.appendChild(s);
-    if (j === 2) {
-      const spacer = document.createElement('div');
-      spacer.style.cssText = 'width: 4px; flex-shrink: 0;';
-      row.appendChild(spacer);
-    }
-  });
-  stats.appendChild(row);
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const numCols = Math.ceil(total / ROWS);
+
+  for (let c = 0; c < numCols; c++) {
+    const col = document.createElement('div');
+    col.className = 'col';
+    weeks.slice(c * ROWS, c * ROWS + ROWS).forEach(week => {
+      const { w, start, end, seasonLabel } = week;
+      const el = document.createElement('div');
+      el.className = 'week';
+      const isCur = w === cur, isFut = w > cur;
+
+      if (isFut) el.classList.add('future');
+      if (isCur) { el.classList.add('current'); el.textContent = w; }
+
+      const { bg, opacity } = getWeekBg(week, modeSeason);
+      el.style.background = bg;
+      if (w < cur) el.style.opacity = opacity;
+
+      if (seasonLabel) {
+        const tag = document.createElement('span');
+        tag.className = 'q-tag';
+        tag.textContent = seasonLabel;
+        el.appendChild(tag);
+      }
+
+      const tip = document.createElement('div');
+      tip.className = 'tooltip';
+      tip.textContent = 'Wk ' + w + ' · ' + MONTHS[start.getMonth()] + ' ' + start.getDate() + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getDate();
+      el.appendChild(tip);
+      col.appendChild(el);
+    });
+    grid.appendChild(col);
+  }
+}
+
+function buildLegend() {
+  const stats = document.getElementById('stats');
+  stats.innerHTML = '';
+
+  if (modeSeason) {
+    // Single row of 4 seasons
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; gap:20px; justify-content:center;';
+    SEASON_NAMES.forEach((name, i) => {
+      const s = document.createElement('div'); s.className = 'stat';
+      const d = document.createElement('div'); d.className = 'dot';
+      d.style.background = SEASON_COLORS[i];
+      const span = document.createElement('span'); span.textContent = name;
+      s.appendChild(d); s.appendChild(span); row.appendChild(s);
+    });
+    stats.appendChild(row);
+  } else {
+    // Two rows of 6 months
+    [0, 6].forEach(offset => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; gap:14px;';
+      MONTHS.slice(offset, offset + 6).forEach((m, j) => {
+        const i = offset + j;
+        const isFutureMonth = i > currentMonth;
+        const s = document.createElement('div'); s.className = 'stat';
+        const d = document.createElement('div'); d.className = 'dot';
+        d.style.background = MONTH_COLORS[i];
+        if (isFutureMonth) d.style.opacity = '0.35';
+        const span = document.createElement('span');
+        span.textContent = m;
+        if (isFutureMonth) span.style.opacity = '0.35';
+        s.appendChild(d); s.appendChild(span); row.appendChild(s);
+        if (j === 2) {
+          const spacer = document.createElement('div');
+          spacer.style.cssText = 'width:4px; flex-shrink:0;';
+          row.appendChild(spacer);
+        }
+      });
+      stats.appendChild(row);
+    });
+  }
+}
+
+// Toggle
+document.getElementById('toggle-track').addEventListener('click', () => {
+  modeSeason = !modeSeason;
+  const track = document.getElementById('toggle-track');
+  track.classList.toggle('season-mode', modeSeason);
+  document.getElementById('lbl-month').classList.toggle('active', !modeSeason);
+  document.getElementById('lbl-season').classList.toggle('active', modeSeason);
+  buildGrid();
+  buildLegend();
 });
 
+// Initial render
+buildGrid();
+buildLegend();
+
+// Progress bar
 const pct = Math.round((cur / total) * 100);
 document.getElementById('year-label').textContent = year;
 document.getElementById('sub-label').textContent = pct + '% of the year gone · week ' + cur + ' of ' + total;
 document.getElementById('progress-bar').style.width = pct + '%';
 
-// Monthly grid — one column per month, each week assigned to exactly one month
-// A week belongs to the month containing its Thursday (majority of days rule)
-const monthGrid = document.getElementById('month-grid');
+// Monthly grid
+let modeWeekNums = false;
 
-// Group weeks by their "owner" month (Thursday of that week)
+function buildMonthGrid() {
+  const monthGrid = document.getElementById('month-grid');
+  monthGrid.innerHTML = '';
+
+  for (let m = 0; m < 12; m++) {
+    const col = document.createElement('div');
+    col.className = 'month-col' + ([2, 5, 8].includes(m) ? ' quarter-end' : '');
+
+    const lbl = document.createElement('div');
+    lbl.className = 'month-col-label' + (m > currentMonth ? ' future-label' : '');
+    lbl.textContent = MONTHS[m];
+    col.appendChild(lbl);
+
+    weeksByMonth[m].forEach(({ w, start, end }) => {
+      const el = document.createElement('div');
+      el.className = 'week';
+      const isPast = w < cur, isCur = w === cur, isFut = w > cur;
+
+      if (isFut) {
+        el.classList.add('future');
+        el.style.background = 'transparent';
+        if (modeWeekNums) { el.style.color = 'rgba(255,255,255,0.2)'; el.textContent = w; }
+      } else {
+        if (isPast) {
+          el.classList.add('past');
+          el.style.background = 'rgba(255,255,255,0.2)';
+          el.style.opacity = '0.75';
+          if (modeWeekNums) { el.style.color = 'rgba(0,0,0,0.45)'; el.style.opacity = '1'; el.textContent = w; }
+        }
+        if (isCur) {
+          el.classList.add('current');
+          el.style.background = '#1D9E75';
+          el.textContent = w;
+        }
+      }
+
+      const tip = document.createElement('div');
+      tip.className = 'tooltip';
+      tip.textContent = 'Wk ' + w + ' · ' + MONTHS[start.getMonth()] + ' ' + start.getDate() + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getDate();
+      el.appendChild(tip);
+      col.appendChild(el);
+    });
+
+    monthGrid.appendChild(col);
+  }
+}
+
 const weeksByMonth = Array.from({length: 12}, () => []);
 weeks.forEach(entry => {
   const thu = new Date(entry.start);
-  thu.setDate(thu.getDate() + 3); // Monday + 3 = Thursday
+  thu.setDate(thu.getDate() + 3);
   const ownerMonth = thu.getFullYear() === year ? thu.getMonth() : (thu.getFullYear() < year ? -1 : 12);
   if (ownerMonth >= 0 && ownerMonth <= 11) weeksByMonth[ownerMonth].push(entry);
 });
 
-for (let m = 0; m < 12; m++) {
-  const col = document.createElement('div');
-  col.className = 'month-col' + ([2, 5, 8].includes(m) ? ' quarter-end' : '');
+buildMonthGrid();
 
-  const lbl = document.createElement('div');
-  lbl.className = 'month-col-label' + (m > currentMonth ? ' future-label' : '');
-  lbl.textContent = MONTHS[m];
-  col.appendChild(lbl);
-
-  weeksByMonth[m].forEach(({ w, start, end, m1, m2, blend }) => {
-    const el = document.createElement('div');
-    el.className = 'week';
-    const isPast = w < cur, isCur = w === cur, isFut = w > cur;
-
-    // No month colors — use neutral tones
-    if (isFut) {
-      el.classList.add('future');
-      el.style.background = 'transparent';
-    } else {
-      if (isPast) {
-        el.classList.add('past');
-        el.style.background = 'rgba(255,255,255,0.2)';
-        el.style.opacity = '0.75';
-      }
-      if (isCur) {
-        el.classList.add('current');
-        el.style.background = '#1D9E75';
-      }
-    }
-    if (isCur) el.textContent = w;
-
-    const tip = document.createElement('div');
-    tip.className = 'tooltip';
-    tip.textContent = 'Wk ' + w + ' · ' + MONTHS[start.getMonth()] + ' ' + start.getDate() + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getDate();
-    el.appendChild(tip);
-    col.appendChild(el);
-  });
-
-  monthGrid.appendChild(col);
-}
+document.getElementById('month-toggle-track').addEventListener('click', () => {
+  modeWeekNums = !modeWeekNums;
+  document.getElementById('month-toggle-track').classList.toggle('season-mode', modeWeekNums);
+  document.getElementById('lbl-no-nums').classList.toggle('active', !modeWeekNums);
+  document.getElementById('lbl-nums').classList.toggle('active', modeWeekNums);
+  buildMonthGrid();
+});
 </script>
 </body>
 </html>
