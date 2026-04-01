@@ -27,12 +27,28 @@
     padding: 3rem 2rem;
   }
 
-  /* Two-column page layout */
+  /* Three-column page layout: empty | grids | clock */
   .page {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 7rem;
+    width: 100vw;
+    max-width: 1600px;
+    padding: 3rem 4rem;
+    box-sizing: border-box;
+  }
+
+  .spacer { }
+
+  .left-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .right-col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
 
   .left-col { display: flex; flex-direction: column; }
@@ -183,20 +199,14 @@
     gap: 4px; user-select: none;
   }
 
-  /* Clock column */
-  .right-col {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
   #year-clock { display: block; }
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="spacer"></div>
 
-  <!-- LEFT: grids -->
+  <!-- CENTRE: grids -->
   <div class="left-col">
     <div class="container">
       <p class="year-label" id="year-label"></p>
@@ -212,11 +222,11 @@
         <div class="grid-wrap">
           <div class="grid" id="grid"></div>
           <div class="toggle-side" id="toggle-side">
-            <span class="toggle-label active" id="lbl-month">Month</span>
+            <span class="toggle-label active" id="lbl-month">mon</span>
             <div class="toggle-track" id="toggle-track">
               <div class="toggle-thumb"></div>
             </div>
-            <span class="toggle-label" id="lbl-season">Season</span>
+            <span class="toggle-label" id="lbl-season">ssn</span>
           </div>
         </div>
         <div class="stats" id="stats"></div>
@@ -247,7 +257,7 @@
 const now = new Date();
 const year = now.getFullYear();
 const currentMonth = now.getMonth();
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 
 const MONTH_COLORS = [
   '#5B9BD5','#4ABFB0','#6DC26A','#A8CC44',
@@ -380,7 +390,7 @@ function buildGrid() {
       if (w < cur) el.style.opacity = opacity;
       if (seasonLabel) { const tag = document.createElement('span'); tag.className = 'q-tag'; tag.textContent = seasonLabel; el.appendChild(tag); }
       const tip = document.createElement('div'); tip.className = 'tooltip';
-      tip.textContent = 'Wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
+      tip.textContent = 'wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
       el.appendChild(tip); col.appendChild(el);
     });
     grid.appendChild(col);
@@ -461,7 +471,7 @@ function buildMonthGrid() {
         if (isCur) { el.classList.add('current'); el.style.background='#1D9E75'; el.textContent=w; }
       }
       const tip=document.createElement('div'); tip.className='tooltip';
-      tip.textContent='Wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
+      tip.textContent='wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
       el.appendChild(tip); col.appendChild(el);
     });
     monthGrid.appendChild(col);
