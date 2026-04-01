@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Year in Weeks</title>
+<title>Year progress 3000</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -208,18 +208,20 @@ const total = getWeeksInYear(year);
 const cur = getWeekNum(now);
 const ROWS = 4;
 
-// Quarter label weeks — detect transition within this year
-const qLabelWeeks = new Set();
-for (let w = 2; w <= total; w++) {
-  const start = weekStart(year, w);
-  const prev = weekStart(year, w - 1);
-  if (start.getFullYear() !== year) continue;
-  if (getQuarter(start.getMonth()) !== getQuarter(prev.getMonth())) qLabelWeeks.add(w);
-}
-for (let w = 1; w <= total; w++) {
-  const start = weekStart(year, w);
-  if (start.getFullYear() === year && start.getMonth() === 0) { qLabelWeeks.add(w); break; }
-}
+// Season label weeks — first week containing each solstice/equinox
+// Spring: Mar 20, Summer: Jun 21, Autumn: Sep 22, Winter: Dec 21
+const SEASONS = [
+  { name: 'Spring', month: 2, day: 20 },
+  { name: 'Summer', month: 5, day: 21 },
+  { name: 'Autumn', month: 8, day: 22 },
+  { name: 'Winter', month: 11, day: 21 },
+];
+const seasonLabelWeeks = new Map(); // week# -> season name
+SEASONS.forEach(({ name, month, day }) => {
+  const date = new Date(year, month, day);
+  const w = getWeekNum(date);
+  seasonLabelWeeks.set(w, name);
+});
 
 // Find the first week of each Q (for the bar markers)
 // Q starts at months 0, 3, 6, 9 — find first week whose Monday is in that month
@@ -256,7 +258,7 @@ for (let w = 1; w <= total; w++) {
   const end = new Date(start); end.setDate(end.getDate() + 6);
   const m1 = start.getMonth(), m2 = end.getMonth();
   const blend = m1 !== m2 ? end.getDate() / 7 : 0;
-  const showQ = qLabelWeeks.has(w) ? getQuarter(start.getMonth()) : null;
+  const showQ = seasonLabelWeeks.has(w) ? seasonLabelWeeks.get(w) : null;
   weeks.push({ w, start, end, m1, m2, blend, showQ });
 }
 
@@ -292,7 +294,7 @@ for (let c = 0; c < numCols; c++) {
     if (showQ) {
       const tag = document.createElement('span');
       tag.className = 'q-tag';
-      tag.textContent = 'Q' + showQ;
+      tag.textContent = showQ;
       el.appendChild(tag);
     }
 
@@ -322,6 +324,11 @@ const currentMonth = now.getMonth();
     span.textContent = m;
     if (isFutureMonth) span.style.opacity = '0.35';
     s.appendChild(d); s.appendChild(span); row.appendChild(s);
+    if (j === 2) {
+      const spacer = document.createElement('div');
+      spacer.style.cssText = 'width: 4px; flex-shrink: 0;';
+      row.appendChild(spacer);
+    }
   });
   stats.appendChild(row);
 });
