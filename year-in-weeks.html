@@ -27,6 +27,15 @@
     padding: 3rem 2rem;
   }
 
+  /* Two-column page layout */
+  .page {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7rem;
+  }
+
+  .left-col { display: flex; flex-direction: column; }
   .container { width: fit-content; text-align: center; }
 
   .year-label { font-size: 28px; font-weight: 500; margin: 0 0 6px; }
@@ -67,10 +76,8 @@
     font-family: var(--font);
   }
 
-  /* Toggle */
-  .grid-wrap {
-    position: relative;
-  }
+  /* Toggle shared */
+  .grid-wrap { position: relative; }
   .toggle-side {
     position: absolute;
     top: 20px;
@@ -89,9 +96,7 @@
     transition: color 0.2s;
     line-height: 1;
   }
-  .toggle-label.active {
-    color: rgba(255,255,255,0.7);
-  }
+  .toggle-label.active { color: rgba(255,255,255,0.7); }
   .toggle-track {
     width: 14px;
     height: 26px;
@@ -102,9 +107,7 @@
     cursor: pointer;
     transition: background 0.2s;
   }
-  .toggle-track.season-mode {
-    background: rgba(255,255,255,0.12);
-  }
+  .toggle-track.season-mode { background: rgba(255,255,255,0.12); }
   .toggle-thumb {
     position: absolute;
     left: 2px;
@@ -115,10 +118,7 @@
     transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s;
     top: 2px;
   }
-  .toggle-track.season-mode .toggle-thumb {
-    top: 14px;
-    background: rgba(255,255,255,0.85);
-  }
+  .toggle-track.season-mode .toggle-thumb { top: 14px; background: rgba(255,255,255,0.85); }
 
   .grid { display: flex; flex-direction: row; gap: 6px; padding-top: 20px; }
   .col { display: flex; flex-direction: column; gap: 6px; }
@@ -137,8 +137,7 @@
     position: absolute; top: -16px; left: 0;
     font-size: 9px; white-space: nowrap;
     font-weight: 500; opacity: 0.35;
-    color: #aaa;
-    letter-spacing: 0.05em;
+    color: #aaa; letter-spacing: 0.05em;
   }
 
   .tooltip {
@@ -156,7 +155,6 @@
   .stats { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 1.5rem 0 0; height: 62px; }
   .stat { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
   .dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
-
   .centered { display: flex; flex-direction: column; align-items: center; }
 
   /* Monthly grid */
@@ -178,63 +176,71 @@
     letter-spacing: 0.04em; margin-bottom: 4px; height: 14px; line-height: 14px;
   }
   .month-col-label.future-label { opacity: 0.35; }
+  .month-grid-header { position: relative; display: inline-block; }
+  .month-toggle-side {
+    position: absolute; right: -38px; top: 0;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px; user-select: none;
+  }
 
-  /* Month grid toggle */
-  .month-grid-header {
+  /* Clock column */
+  .right-col {
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
-    margin-bottom: 0;
+    flex-shrink: 0;
   }
-  .month-toggle-side {
-    position: absolute;
-    right: -38px;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    user-select: none;
-  }
+  #year-clock { display: block; }
 </style>
 </head>
 <body>
-<div class="container">
-  <p class="year-label" id="year-label"></p>
-  <p class="sub" id="sub-label"></p>
+<div class="page">
 
-  <div class="bar-outer">
-    <div class="bar-wrap" id="bar-wrap">
-      <div class="bar" id="progress-bar"></div>
-    </div>
-  </div>
+  <!-- LEFT: grids -->
+  <div class="left-col">
+    <div class="container">
+      <p class="year-label" id="year-label"></p>
+      <p class="sub" id="sub-label"></p>
 
-  <div class="centered">
-    <div class="grid-wrap">
-      <div class="grid" id="grid"></div>
-      <div class="toggle-side" id="toggle-side">
-        <span class="toggle-label active" id="lbl-month">Month</span>
-        <div class="toggle-track" id="toggle-track">
-          <div class="toggle-thumb"></div>
+      <div class="bar-outer">
+        <div class="bar-wrap" id="bar-wrap">
+          <div class="bar" id="progress-bar"></div>
         </div>
-        <span class="toggle-label" id="lbl-season">Season</span>
       </div>
-    </div>
-    <div class="stats" id="stats"></div>
-    <div class="month-grid-wrap">
-      <div class="month-grid-header">
-        <div class="month-grid" id="month-grid"></div>
-        <div class="month-toggle-side">
-          <span class="toggle-label active" id="lbl-no-nums">#</span>
-          <div class="toggle-track" id="month-toggle-track">
-            <div class="toggle-thumb"></div>
+
+      <div class="centered">
+        <div class="grid-wrap">
+          <div class="grid" id="grid"></div>
+          <div class="toggle-side" id="toggle-side">
+            <span class="toggle-label active" id="lbl-month">Month</span>
+            <div class="toggle-track" id="toggle-track">
+              <div class="toggle-thumb"></div>
+            </div>
+            <span class="toggle-label" id="lbl-season">Season</span>
           </div>
-          <span class="toggle-label" id="lbl-nums">##</span>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="month-grid-wrap">
+          <div class="month-grid-header">
+            <div class="month-grid" id="month-grid"></div>
+            <div class="month-toggle-side">
+              <span class="toggle-label active" id="lbl-no-nums">#</span>
+              <div class="toggle-track" id="month-toggle-track">
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="toggle-label" id="lbl-nums">##</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- RIGHT: year clock -->
+  <div class="right-col">
+    <svg id="year-clock" width="620" height="620" viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
 </div>
 
 <script>
@@ -243,7 +249,6 @@ const year = now.getFullYear();
 const currentMonth = now.getMonth();
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-// Month colors
 const MONTH_COLORS = [
   '#5B9BD5','#4ABFB0','#6DC26A','#A8CC44',
   '#E8C040','#F0943A','#E85848','#C44888',
@@ -254,7 +259,6 @@ const MONTH_COLORS_FUTURE = MONTH_COLORS.map(c => {
   return `rgba(${r},${g},${b},0.15)`;
 });
 
-// Season colors: Spring, Summer, Autumn, Winter
 const SEASON_NAMES = ['Spring', 'Summer', 'Autumn', 'Winter'];
 const SEASON_COLORS      = ['#B8D96A', '#F0C040', '#D4622A', '#6AAEE2'];
 const SEASON_COLORS_FUTURE = SEASON_COLORS.map(c => {
@@ -262,24 +266,20 @@ const SEASON_COLORS_FUTURE = SEASON_COLORS.map(c => {
   return `rgba(${r},${g},${b},0.15)`;
 });
 
-
-// Season boundaries (month, day) for Northern Hemisphere
-// Spring starts Mar 20, Summer Jun 21, Autumn Sep 22, Winter Dec 21
 const SEASON_STARTS = [
-  { month: 2, day: 20 }, // Spring
-  { month: 5, day: 21 }, // Summer
-  { month: 8, day: 22 }, // Autumn
-  { month: 11, day: 21 }, // Winter
+  { month: 2, day: 20 },
+  { month: 5, day: 21 },
+  { month: 8, day: 22 },
+  { month: 11, day: 21 },
 ];
 
 function getSeason(date) {
-  // Returns 0=Spring, 1=Summer, 2=Autumn, 3=Winter
   const m = date.getMonth(), d = date.getDate();
-  if (m < 2 || (m === 2 && d < 20)) return 3; // Winter
-  if (m < 5 || (m === 5 && d < 21)) return 0; // Spring
-  if (m < 8 || (m === 8 && d < 22)) return 1; // Summer
-  if (m < 11 || (m === 11 && d < 21)) return 2; // Autumn
-  return 3; // Winter
+  if (m < 2 || (m === 2 && d < 20)) return 3;
+  if (m < 5 || (m === 5 && d < 21)) return 0;
+  if (m < 8 || (m === 8 && d < 22)) return 1;
+  if (m < 11 || (m === 11 && d < 21)) return 2;
+  return 3;
 }
 
 function getWeekNum(d) {
@@ -303,15 +303,12 @@ const total = getWeeksInYear(year);
 const cur = getWeekNum(now);
 const ROWS = 4;
 
-// Season label weeks (for grid labels)
 const seasonLabelWeeks = new Map();
 SEASON_STARTS.forEach(({ month, day }, i) => {
   const date = new Date(year, month, day);
-  const w = getWeekNum(date);
-  seasonLabelWeeks.set(w, SEASON_NAMES[i]);
+  seasonLabelWeeks.set(getWeekNum(date), SEASON_NAMES[i]);
 });
 
-// Quarter start weeks (for progress bar ticks)
 const qStartWeeks = {};
 for (let w = 1; w <= total; w++) {
   const start = weekStart(year, w);
@@ -320,228 +317,156 @@ for (let w = 1; w <= total; w++) {
   if (!(q in qStartWeeks)) qStartWeeks[q] = w;
 }
 
-// Progress bar quarter ticks
 const barOuter = document.querySelector('.bar-outer');
 [2, 3, 4].forEach(q => {
   if (!qStartWeeks[q]) return;
   const pct = (qStartWeeks[q] - 1) / total * 100;
   const tick = document.createElement('div');
-  tick.className = 'q-tick';
-  tick.style.left = pct + '%';
+  tick.className = 'q-tick'; tick.style.left = pct + '%';
   barOuter.querySelector('.bar-wrap').appendChild(tick);
   const lbl = document.createElement('div');
-  lbl.className = 'q-tick-label';
-  lbl.style.left = pct + '%';
+  lbl.className = 'q-tick-label'; lbl.style.left = pct + '%';
   lbl.textContent = 'Q' + q;
   barOuter.appendChild(lbl);
 });
 
-// Build week metadata
 const weeks = [];
 for (let w = 1; w <= total; w++) {
   const start = weekStart(year, w);
   const end = new Date(start); end.setDate(end.getDate() + 6);
   const m1 = start.getMonth(), m2 = end.getMonth();
   const blend = m1 !== m2 ? end.getDate() / 7 : 0;
-  const seasonLabel = seasonLabelWeeks.has(w) ? seasonLabelWeeks.get(w) : null;
-
-  // Dominant season: count days per season across the 7 days of the week
-  const seasonDays = [0, 0, 0, 0];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(start); d.setDate(d.getDate() + i);
-    seasonDays[getSeason(d)]++;
-  }
+  const seasonLabel = seasonLabelWeeks.get(w) || null;
+  const seasonDays = [0,0,0,0];
+  for (let i = 0; i < 7; i++) { const d = new Date(start); d.setDate(d.getDate()+i); seasonDays[getSeason(d)]++; }
   const dominantSeason = seasonDays.indexOf(Math.max(...seasonDays));
-
   weeks.push({ w, start, end, m1, m2, blend, seasonLabel, dominantSeason });
 }
 
-// --- Grid rendering ---
 let modeSeason = false;
 
 function getWeekBg(week, season) {
   const { w, m1, m2, blend, dominantSeason } = week;
-  const isPast = w < cur, isCur = w === cur, isFut = w > cur;
-
+  const isPast = w < cur, isFut = w > cur;
   if (season) {
     const col = isFut ? SEASON_COLORS_FUTURE[dominantSeason] : SEASON_COLORS[dominantSeason];
     return { bg: col, opacity: isPast ? '0.7' : '1' };
   } else {
     if (isFut) {
-      const c1 = MONTH_COLORS_FUTURE[m1], c2 = MONTH_COLORS_FUTURE[m2 % 12];
-      const bg = blend > 0
-        ? `linear-gradient(135deg, ${c1} ${Math.round((1-blend)*100)}%, ${c2} ${Math.round((1-blend)*100)}%)`
-        : c1;
+      const c1 = MONTH_COLORS_FUTURE[m1], c2 = MONTH_COLORS_FUTURE[m2%12];
+      const bg = blend > 0 ? `linear-gradient(135deg,${c1} ${Math.round((1-blend)*100)}%,${c2} ${Math.round((1-blend)*100)}%)` : c1;
       return { bg, opacity: '1' };
     } else {
-      const base1 = MONTH_COLORS[m1], base2 = MONTH_COLORS[m2 % 12];
-      const bg = blend > 0
-        ? `linear-gradient(135deg, ${base1} ${Math.round((1-blend)*100)}%, ${base2} ${Math.round((1-blend)*100)}%)`
-        : base1;
+      const b1 = MONTH_COLORS[m1], b2 = MONTH_COLORS[m2%12];
+      const bg = blend > 0 ? `linear-gradient(135deg,${b1} ${Math.round((1-blend)*100)}%,${b2} ${Math.round((1-blend)*100)}%)` : b1;
       return { bg, opacity: isPast ? '0.75' : '1' };
     }
   }
 }
 
 function buildGrid() {
-  const grid = document.getElementById('grid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('grid'); grid.innerHTML = '';
   const numCols = Math.ceil(total / ROWS);
-
   for (let c = 0; c < numCols; c++) {
-    const col = document.createElement('div');
-    col.className = 'col';
-    weeks.slice(c * ROWS, c * ROWS + ROWS).forEach(week => {
+    const col = document.createElement('div'); col.className = 'col';
+    weeks.slice(c*ROWS, c*ROWS+ROWS).forEach(week => {
       const { w, start, end, seasonLabel } = week;
-      const el = document.createElement('div');
-      el.className = 'week';
-      const isCur = w === cur, isFut = w > cur;
-
+      const el = document.createElement('div'); el.className = 'week';
+      const isCur = w===cur, isFut = w>cur;
       if (isFut) el.classList.add('future');
       if (isCur) { el.classList.add('current'); el.textContent = w; }
-
       const { bg, opacity } = getWeekBg(week, modeSeason);
       el.style.background = bg;
       if (w < cur) el.style.opacity = opacity;
-
-      if (seasonLabel) {
-        const tag = document.createElement('span');
-        tag.className = 'q-tag';
-        tag.textContent = seasonLabel;
-        el.appendChild(tag);
-      }
-
-      const tip = document.createElement('div');
-      tip.className = 'tooltip';
-      tip.textContent = 'Wk ' + w + ' · ' + MONTHS[start.getMonth()] + ' ' + start.getDate() + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getDate();
-      el.appendChild(tip);
-      col.appendChild(el);
+      if (seasonLabel) { const tag = document.createElement('span'); tag.className = 'q-tag'; tag.textContent = seasonLabel; el.appendChild(tag); }
+      const tip = document.createElement('div'); tip.className = 'tooltip';
+      tip.textContent = 'Wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
+      el.appendChild(tip); col.appendChild(el);
     });
     grid.appendChild(col);
   }
 }
 
 function buildLegend() {
-  const stats = document.getElementById('stats');
-  stats.innerHTML = '';
-
+  const stats = document.getElementById('stats'); stats.innerHTML = '';
   if (modeSeason) {
-    // Single row of 4 seasons
-    const row = document.createElement('div');
-    row.style.cssText = 'display:flex; gap:20px; justify-content:center;';
-    SEASON_NAMES.forEach((name, i) => {
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:20px;justify-content:center;';
+    SEASON_NAMES.forEach((name,i) => {
       const s = document.createElement('div'); s.className = 'stat';
-      const d = document.createElement('div'); d.className = 'dot';
-      d.style.background = SEASON_COLORS[i];
+      const d = document.createElement('div'); d.className = 'dot'; d.style.background = SEASON_COLORS[i];
       const span = document.createElement('span'); span.textContent = name;
       s.appendChild(d); s.appendChild(span); row.appendChild(s);
     });
     stats.appendChild(row);
   } else {
-    // Two rows of 6 months
-    [0, 6].forEach(offset => {
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex; gap:14px;';
-      MONTHS.slice(offset, offset + 6).forEach((m, j) => {
-        const i = offset + j;
-        const isFutureMonth = i > currentMonth;
+    [0,6].forEach(offset => {
+      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:14px;';
+      MONTHS.slice(offset,offset+6).forEach((m,j) => {
+        const i = offset+j, fut = i > currentMonth;
         const s = document.createElement('div'); s.className = 'stat';
-        const d = document.createElement('div'); d.className = 'dot';
-        d.style.background = MONTH_COLORS[i];
-        if (isFutureMonth) d.style.opacity = '0.35';
-        const span = document.createElement('span');
-        span.textContent = m;
-        if (isFutureMonth) span.style.opacity = '0.35';
+        const d = document.createElement('div'); d.className = 'dot'; d.style.background = MONTH_COLORS[i];
+        if (fut) d.style.opacity = '0.35';
+        const span = document.createElement('span'); span.textContent = m;
+        if (fut) span.style.opacity = '0.35';
         s.appendChild(d); s.appendChild(span); row.appendChild(s);
-        if (j === 2) {
-          const spacer = document.createElement('div');
-          spacer.style.cssText = 'width:4px; flex-shrink:0;';
-          row.appendChild(spacer);
-        }
+        if (j===2) { const sp = document.createElement('div'); sp.style.cssText='width:4px;flex-shrink:0;'; row.appendChild(sp); }
       });
       stats.appendChild(row);
     });
   }
 }
 
-// Toggle
 document.getElementById('toggle-track').addEventListener('click', () => {
   modeSeason = !modeSeason;
-  const track = document.getElementById('toggle-track');
-  track.classList.toggle('season-mode', modeSeason);
+  document.getElementById('toggle-track').classList.toggle('season-mode', modeSeason);
   document.getElementById('lbl-month').classList.toggle('active', !modeSeason);
   document.getElementById('lbl-season').classList.toggle('active', modeSeason);
-  buildGrid();
-  buildLegend();
+  buildGrid(); buildLegend();
 });
 
-// Initial render
-buildGrid();
-buildLegend();
+buildGrid(); buildLegend();
 
-// Progress bar
-const pct = Math.round((cur / total) * 100);
+const pct = Math.round((cur/total)*100);
 document.getElementById('year-label').textContent = year;
-document.getElementById('sub-label').textContent = pct + '% of the year gone · week ' + cur + ' of ' + total;
-document.getElementById('progress-bar').style.width = pct + '%';
+document.getElementById('sub-label').textContent = pct+'% of the year gone · week '+cur+' of '+total;
+document.getElementById('progress-bar').style.width = pct+'%';
 
-// Monthly grid
 let modeWeekNums = false;
+const weeksByMonth = Array.from({length:12},()=>[]);
+weeks.forEach(entry => {
+  const thu = new Date(entry.start); thu.setDate(thu.getDate()+3);
+  const om = thu.getFullYear()===year ? thu.getMonth() : (thu.getFullYear()<year?-1:12);
+  if (om>=0 && om<=11) weeksByMonth[om].push(entry);
+});
 
 function buildMonthGrid() {
-  const monthGrid = document.getElementById('month-grid');
-  monthGrid.innerHTML = '';
-
+  const monthGrid = document.getElementById('month-grid'); monthGrid.innerHTML = '';
   for (let m = 0; m < 12; m++) {
     const col = document.createElement('div');
-    col.className = 'month-col' + ([2, 5, 8].includes(m) ? ' quarter-end' : '');
-
+    col.className = 'month-col'+([2,5,8].includes(m)?' quarter-end':'');
     const lbl = document.createElement('div');
-    lbl.className = 'month-col-label' + (m > currentMonth ? ' future-label' : '');
-    lbl.textContent = MONTHS[m];
-    col.appendChild(lbl);
-
+    lbl.className = 'month-col-label'+(m>currentMonth?' future-label':'');
+    lbl.textContent = MONTHS[m]; col.appendChild(lbl);
     weeksByMonth[m].forEach(({ w, start, end }) => {
-      const el = document.createElement('div');
-      el.className = 'week';
-      const isPast = w < cur, isCur = w === cur, isFut = w > cur;
-
+      const el = document.createElement('div'); el.className = 'week';
+      const isPast=w<cur, isCur=w===cur, isFut=w>cur;
       if (isFut) {
-        el.classList.add('future');
-        el.style.background = 'transparent';
-        if (modeWeekNums) { el.style.color = 'rgba(255,255,255,0.2)'; el.textContent = w; }
+        el.classList.add('future'); el.style.background='transparent';
+        if (modeWeekNums) { el.style.color='rgba(255,255,255,0.2)'; el.textContent=w; }
       } else {
         if (isPast) {
-          el.classList.add('past');
-          el.style.background = 'rgba(255,255,255,0.2)';
-          el.style.opacity = '0.75';
-          if (modeWeekNums) { el.style.color = 'rgba(0,0,0,0.45)'; el.style.opacity = '1'; el.textContent = w; }
+          el.classList.add('past'); el.style.background='rgba(255,255,255,0.2)'; el.style.opacity='0.75';
+          if (modeWeekNums) { el.style.color='rgba(0,0,0,0.45)'; el.style.opacity='1'; el.textContent=w; }
         }
-        if (isCur) {
-          el.classList.add('current');
-          el.style.background = '#1D9E75';
-          el.textContent = w;
-        }
+        if (isCur) { el.classList.add('current'); el.style.background='#1D9E75'; el.textContent=w; }
       }
-
-      const tip = document.createElement('div');
-      tip.className = 'tooltip';
-      tip.textContent = 'Wk ' + w + ' · ' + MONTHS[start.getMonth()] + ' ' + start.getDate() + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getDate();
-      el.appendChild(tip);
-      col.appendChild(el);
+      const tip=document.createElement('div'); tip.className='tooltip';
+      tip.textContent='Wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
+      el.appendChild(tip); col.appendChild(el);
     });
-
     monthGrid.appendChild(col);
   }
 }
-
-const weeksByMonth = Array.from({length: 12}, () => []);
-weeks.forEach(entry => {
-  const thu = new Date(entry.start);
-  thu.setDate(thu.getDate() + 3);
-  const ownerMonth = thu.getFullYear() === year ? thu.getMonth() : (thu.getFullYear() < year ? -1 : 12);
-  if (ownerMonth >= 0 && ownerMonth <= 11) weeksByMonth[ownerMonth].push(entry);
-});
 
 buildMonthGrid();
 
@@ -552,6 +477,179 @@ document.getElementById('month-toggle-track').addEventListener('click', () => {
   document.getElementById('lbl-nums').classList.toggle('active', modeWeekNums);
   buildMonthGrid();
 });
+
+// ── Year Clock ──────────────────────────────────────────────────────────────
+(function() {
+  const svg = document.getElementById('year-clock');
+  const ns = 'http://www.w3.org/2000/svg';
+  const cx = 310, cy = 310;
+
+  // All radii — from innermost outward:
+  // center hole → progress arc → day ticks → week ticks → month ticks → labels
+  const rHole        = 88;   // hollow center radius
+  const rArcInner    = 92;   // filled progress arc inner edge
+  const rArcOuter    = 112;  // filled progress arc outer edge
+  const rMonthSeg    = 118;  // month color segment outer edge (inner = rArcOuter)
+  const rDayInner    = 124;  // day tick inner
+  const rDayOuter    = 129;  // day tick outer  (5px tall)
+  const rWeekInner   = 131;  // week tick inner
+  const rWeekOuter   = 139;  // week tick outer (8px tall)
+  const rMonthInner  = 141;  // month tick inner
+  const rMonthOuter  = 153;  // month tick outer (12px tall)
+  const rLabel       = 168;  // month label radius
+
+  function mk(tag, attrs) {
+    const el = document.createElementNS(ns, tag);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    return el;
+  }
+
+  // angle 0 = top (Jan 1, 12 o'clock), clockwise
+  function polar(angle, r) {
+    return { x: cx + r * Math.sin(angle), y: cy - r * Math.cos(angle) };
+  }
+
+  const yearStart = new Date(year, 0, 1);
+  const yearEnd   = new Date(year+1, 0, 1);
+  const totalMs   = yearEnd - yearStart;
+  const totalDays = Math.round(totalMs / 86400000);
+
+  function dayAngle(doy) { // doy: 0-indexed day of year
+    return (doy / totalDays) * 2 * Math.PI;
+  }
+  function dateAngle(d) {
+    return ((d - yearStart) / totalMs) * 2 * Math.PI;
+  }
+
+  // Arc path between two angles and two radii (annular sector)
+  function annularArc(a1, a2, rInner, rOuter) {
+    const p1=polar(a1,rOuter), p2=polar(a2,rOuter);
+    const p3=polar(a2,rInner), p4=polar(a1,rInner);
+    const lg = (a2-a1) > Math.PI ? 1 : 0;
+    return `M${p1.x} ${p1.y} A${rOuter} ${rOuter} 0 ${lg} 1 ${p2.x} ${p2.y} L${p3.x} ${p3.y} A${rInner} ${rInner} 0 ${lg} 0 ${p4.x} ${p4.y}Z`;
+  }
+
+  // ── Outer guide ring ──
+  svg.appendChild(mk('circle', {cx, cy, r: rMonthOuter+22, fill:'none', stroke:'rgba(255,255,255,0.06)', 'stroke-width':'0.5'}));
+
+  // ── Center hole ──
+  svg.appendChild(mk('circle', {cx, cy, r: rHole, fill:'#161616', stroke:'rgba(255,255,255,0.08)', 'stroke-width':'0.5'}));
+
+  // ── Month colored arc segments (between rArcOuter and rMonthSeg) ──
+  const daysInMonth = [31, 28+(new Date(year,1,29).getMonth()===1?1:0), 31,30,31,30,31,31,30,31,30,31];
+  let dAccum = 0;
+  daysInMonth.forEach((days, m) => {
+    const a1 = dayAngle(dAccum);
+    const a2 = dayAngle(dAccum + days);
+    const hex = MONTH_COLORS[m];
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    const fill = `rgba(${r},${g},${b},0.22)`;
+    svg.appendChild(mk('path', {
+      d: annularArc(a1, a2, rArcOuter, rMonthSeg),
+      fill, stroke:'#161616', 'stroke-width':'0.6'
+    }));
+    dAccum += days;
+  });
+
+  // ── Filled progress arc (Jan 1 → today), sits between rArcInner and rArcOuter ──
+  const todayAngle = dateAngle(now);
+  if (todayAngle > 0.005) {
+    svg.appendChild(mk('path', {
+      d: annularArc(0, todayAngle, rArcInner, rArcOuter),
+      fill: 'rgba(255,255,255,0.20)',
+      stroke: 'none'
+    }));
+  }
+
+  // ── Day ticks — past days filled (solid arc per day gap), future just a faint tick ──
+  const todayDoy = Math.floor((now - yearStart) / 86400000); // 0-indexed, = days completed
+  for (let d = 0; d < totalDays; d++) {
+    const a1 = dayAngle(d);
+    const a2 = dayAngle(d + 1);
+    if (d < todayDoy) {
+      // Past day: fill the whole gap between day ticks with solid color
+      svg.appendChild(mk('path', {
+        d: annularArc(a1, a2, rDayInner, rDayOuter),
+        fill: 'rgba(255,255,255,0.55)',
+        stroke: 'none'
+      }));
+    } else {
+      // Future day: same thin tick line
+      const p1 = polar(a1, rDayInner), p2 = polar(a1, rDayOuter);
+      svg.appendChild(mk('line', {
+        x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
+        stroke:'rgba(255,255,255,0.35)', 'stroke-width':'0.6'
+      }));
+    }
+  }
+  // closing tick at Jan 1 (top)
+  const p1t = polar(0, rDayInner), p2t = polar(0, rDayOuter);
+  svg.appendChild(mk('line', {x1:p1t.x, y1:p1t.y, x2:p2t.x, y2:p2t.y, stroke:'rgba(255,255,255,0.35)', 'stroke-width':'0.6'}));
+
+  // ── Week ticks ──
+  for (let w = 1; w <= total; w++) {
+    const ws = weekStart(year, w);
+    const angle = dateAngle(ws < yearStart ? yearStart : ws);
+    const p1 = polar(angle, rWeekInner), p2 = polar(angle, rWeekOuter);
+    svg.appendChild(mk('line', {
+      x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
+      stroke:'rgba(255,255,255,0.5)', 'stroke-width':'1',
+      'stroke-linecap':'round'
+    }));
+  }
+
+  // ── Month ticks + labels ──
+  let mAccum = 0;
+  daysInMonth.forEach((days, m) => {
+    const angle = dayAngle(mAccum);
+    const p1 = polar(angle, rMonthInner), p2 = polar(angle, rMonthOuter);
+    const isPastMonth = m <= currentMonth;
+    svg.appendChild(mk('line', {
+      x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
+      stroke: 'rgba(255,255,255,0.7)',
+      'stroke-width':'1.5', 'stroke-linecap':'round'
+    }));
+
+    // Label — rotated tangentially so it follows the circle
+    const lp = polar(angle, rLabel);
+    const deg = angle * 180 / Math.PI;
+    const txt = mk('text', {
+      x: lp.x, y: lp.y,
+      'text-anchor':'middle', 'dominant-baseline':'middle',
+      'font-family':'Inter, system-ui, sans-serif',
+      'font-size':'10', 'font-weight':'500',
+      fill: 'rgba(255,255,255,0.65)',
+      transform:`rotate(${deg},${lp.x},${lp.y})`
+    });
+    txt.textContent = MONTHS[m];
+    svg.appendChild(txt);
+
+    mAccum += days;
+  });
+
+  // ── Hand / needle ──
+  const hBase = polar(todayAngle, rHole - 6);
+  const hTip  = polar(todayAngle, rMonthOuter + 6);
+  svg.appendChild(mk('line', {
+    x1:hBase.x, y1:hBase.y, x2:hTip.x, y2:hTip.y,
+    stroke:'rgba(255,255,255,0.95)', 'stroke-width':'1.5', 'stroke-linecap':'round'
+  }));
+  // tip dot
+  svg.appendChild(mk('circle', {cx:hTip.x, cy:hTip.y, r:'3', fill:'#fff'}));
+  // center pivot dot
+  svg.appendChild(mk('circle', {cx, cy, r:'4', fill:'rgba(255,255,255,0.5)'}));
+
+  // ── Center text: day N of 365 ──
+  const dayOfYear = todayDoy + 1;
+  const dTxt = mk('text', {
+    x:cx, y:cy+28,
+    'text-anchor':'middle', 'dominant-baseline':'middle',
+    'font-family':'Inter, system-ui, sans-serif',
+    'font-size':'12', 'font-weight':'400', fill:'rgba(255,255,255,0.35)'
+  });
+  dTxt.textContent = 'day ' + dayOfYear + ' of ' + totalDays;
+  svg.appendChild(dTxt);
+})();
 </script>
 </body>
 </html>
