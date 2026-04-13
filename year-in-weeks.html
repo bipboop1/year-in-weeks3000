@@ -27,31 +27,6 @@
     padding: 3rem 2rem;
   }
 
-  /* Three-column page layout: empty | grids | clock */
-  .page {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    width: 100vw;
-    max-width: 1600px;
-    padding: 3rem 4rem;
-    box-sizing: border-box;
-  }
-
-  .spacer { }
-
-  .left-col {
-    display: flex;
-    justify-content: center;
-  }
-
-  .right-col {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  .left-col { display: flex; flex-direction: column; }
   .container { width: fit-content; text-align: center; }
 
   .year-label { font-size: 28px; font-weight: 500; margin: 0 0 6px; }
@@ -75,63 +50,40 @@
 
   .q-tick {
     position: absolute;
-    top: -3px;
-    width: 1px;
-    height: 12px;
-    background: rgba(255,255,255,0.2);
-    z-index: 2;
+    top: -3px; width: 1px; height: 12px;
+    background: rgba(255,255,255,0.2); z-index: 2;
   }
   .q-tick-label {
-    position: absolute;
-    top: 12px;
-    font-size: 9px;
-    color: rgba(255,255,255,0.25);
-    letter-spacing: 0.05em;
-    font-weight: 500;
-    transform: translateX(-50%);
-    font-family: var(--font);
+    position: absolute; top: 12px;
+    font-size: 9px; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em; font-weight: 500;
+    transform: translateX(-50%); font-family: var(--font);
   }
 
   /* Toggle shared */
   .grid-wrap { position: relative; }
   .toggle-side {
-    position: absolute;
-    top: 20px;
-    right: -38px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    user-select: none;
+    position: absolute; top: 20px; right: -38px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px; user-select: none;
   }
   .toggle-label {
-    font-size: 8px;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    color: rgba(255,255,255,0.25);
-    transition: color 0.2s;
-    line-height: 1;
+    font-size: 8px; font-weight: 500; letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.25); transition: color 0.2s; line-height: 1;
   }
   .toggle-label.active { color: rgba(255,255,255,0.7); }
   .toggle-track {
-    width: 14px;
-    height: 26px;
+    width: 14px; height: 26px;
     background: rgba(255,255,255,0.08);
     border: 0.5px solid rgba(255,255,255,0.15);
-    border-radius: 7px;
-    position: relative;
-    cursor: pointer;
+    border-radius: 7px; position: relative; cursor: pointer;
     transition: background 0.2s;
   }
   .toggle-track.season-mode { background: rgba(255,255,255,0.12); }
   .toggle-thumb {
-    position: absolute;
-    left: 2px;
-    width: 10px;
-    height: 10px;
-    background: rgba(255,255,255,0.6);
-    border-radius: 5px;
-    transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s;
+    position: absolute; left: 2px; width: 10px; height: 10px;
+    background: rgba(255,255,255,0.6); border-radius: 5px;
+    transition: top 0.25s cubic-bezier(0.4,0,0.2,1), background 0.2s;
     top: 2px;
   }
   .toggle-track.season-mode .toggle-thumb { top: 14px; background: rgba(255,255,255,0.85); }
@@ -151,20 +103,17 @@
 
   .q-tag {
     position: absolute; top: -16px; left: 0;
-    font-size: 9px; white-space: nowrap;
-    font-weight: 500; opacity: 0.35;
-    color: #aaa; letter-spacing: 0.05em;
+    font-size: 9px; white-space: nowrap; font-weight: 500;
+    opacity: 0.35; color: #aaa; letter-spacing: 0.05em;
   }
 
   .tooltip {
     display: none; position: absolute; bottom: 30px; left: 50%;
     transform: translateX(-50%);
-    background: #1e1e1e;
-    border: 0.5px solid rgba(255,255,255,0.15);
+    background: #1e1e1e; border: 0.5px solid rgba(255,255,255,0.15);
     border-radius: 6px; padding: 5px 9px;
-    font-size: 11px; white-space: nowrap;
-    color: #aaa; pointer-events: none; z-index: 20;
-    font-family: var(--font);
+    font-size: 11px; white-space: nowrap; color: #aaa;
+    pointer-events: none; z-index: 20; font-family: var(--font);
   }
   .week:hover .tooltip { display: block; }
 
@@ -179,8 +128,7 @@
   .month-col {
     display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
     padding: 0 7px 0 0;
-    border-right: 1px solid rgba(255,255,255,0.07);
-    margin-right: 7px;
+    border-right: 1px solid rgba(255,255,255,0.07); margin-right: 7px;
   }
   .month-col:last-child { border-right: none; margin-right: 0; }
   .month-col.quarter-end {
@@ -199,65 +147,64 @@
     gap: 4px; user-select: none;
   }
 
+  /* Clock */
+  .clock-wrap {
+    margin-top: 3.5rem;
+    display: flex;
+    justify-content: center;
+    padding-top: 3.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    width: 100%;
+  }
   #year-clock { display: block; }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="spacer"></div>
+<div class="container">
+  <p class="year-label" id="year-label"></p>
+  <p class="sub" id="sub-label"></p>
 
-  <!-- CENTRE: grids -->
-  <div class="left-col">
-    <div class="container">
-      <p class="year-label" id="year-label"></p>
-      <p class="sub" id="sub-label"></p>
-
-      <div class="bar-outer">
-        <div class="bar-wrap" id="bar-wrap">
-          <div class="bar" id="progress-bar"></div>
-        </div>
-      </div>
-
-      <div class="centered">
-        <div class="grid-wrap">
-          <div class="grid" id="grid"></div>
-          <div class="toggle-side" id="toggle-side">
-            <span class="toggle-label active" id="lbl-month">mon</span>
-            <div class="toggle-track" id="toggle-track">
-              <div class="toggle-thumb"></div>
-            </div>
-            <span class="toggle-label" id="lbl-season">ssn</span>
-          </div>
-        </div>
-        <div class="stats" id="stats"></div>
-        <div class="month-grid-wrap">
-          <div class="month-grid-header">
-            <div class="month-grid" id="month-grid"></div>
-            <div class="month-toggle-side">
-              <span class="toggle-label active" id="lbl-no-nums">#</span>
-              <div class="toggle-track" id="month-toggle-track">
-                <div class="toggle-thumb"></div>
-              </div>
-              <span class="toggle-label" id="lbl-nums">##</span>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="bar-outer">
+    <div class="bar-wrap" id="bar-wrap">
+      <div class="bar" id="progress-bar"></div>
     </div>
   </div>
 
-  <!-- RIGHT: year clock -->
-  <div class="right-col">
-    <svg id="year-clock" width="620" height="620" viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="centered">
+    <div class="grid-wrap">
+      <div class="grid" id="grid"></div>
+      <div class="toggle-side" id="toggle-side">
+        <span class="toggle-label active" id="lbl-month">Month</span>
+        <div class="toggle-track" id="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+        <span class="toggle-label" id="lbl-season">Season</span>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="month-grid-wrap">
+      <div class="month-grid-header">
+        <div class="month-grid" id="month-grid"></div>
+        <div class="month-toggle-side">
+          <span class="toggle-label active" id="lbl-no-nums">#</span>
+          <div class="toggle-track" id="month-toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+          <span class="toggle-label" id="lbl-nums">##</span>
+        </div>
+      </div>
+    </div>
+    <div class="clock-wrap">
+      <svg id="year-clock" width="720" height="720" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
   </div>
-
 </div>
 
 <script>
 const now = new Date();
 const year = now.getFullYear();
 const currentMonth = now.getMonth();
-const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 const MONTH_COLORS = [
   '#5B9BD5','#4ABFB0','#6DC26A','#A8CC44',
@@ -390,7 +337,7 @@ function buildGrid() {
       if (w < cur) el.style.opacity = opacity;
       if (seasonLabel) { const tag = document.createElement('span'); tag.className = 'q-tag'; tag.textContent = seasonLabel; el.appendChild(tag); }
       const tip = document.createElement('div'); tip.className = 'tooltip';
-      tip.textContent = 'wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
+      tip.textContent = 'Wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
       el.appendChild(tip); col.appendChild(el);
     });
     grid.appendChild(col);
@@ -471,7 +418,7 @@ function buildMonthGrid() {
         if (isCur) { el.classList.add('current'); el.style.background='#1D9E75'; el.textContent=w; }
       }
       const tip=document.createElement('div'); tip.className='tooltip';
-      tip.textContent='wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
+      tip.textContent='Wk '+w+' · '+MONTHS[start.getMonth()]+' '+start.getDate()+' – '+MONTHS[end.getMonth()]+' '+end.getDate();
       el.appendChild(tip); col.appendChild(el);
     });
     monthGrid.appendChild(col);
@@ -492,21 +439,19 @@ document.getElementById('month-toggle-track').addEventListener('click', () => {
 (function() {
   const svg = document.getElementById('year-clock');
   const ns = 'http://www.w3.org/2000/svg';
-  const cx = 310, cy = 310;
+  const cx = 360, cy = 360;
 
-  // All radii — from innermost outward:
-  // center hole → progress arc → day ticks → week ticks → month ticks → labels
-  const rHole        = 88;   // hollow center radius
-  const rArcInner    = 92;   // filled progress arc inner edge
-  const rArcOuter    = 112;  // filled progress arc outer edge
-  const rMonthSeg    = 118;  // month color segment outer edge (inner = rArcOuter)
-  const rDayInner    = 124;  // day tick inner
-  const rDayOuter    = 129;  // day tick outer  (5px tall)
-  const rWeekInner   = 131;  // week tick inner
-  const rWeekOuter   = 139;  // week tick outer (8px tall)
-  const rMonthInner  = 141;  // month tick inner
-  const rMonthOuter  = 153;  // month tick outer (12px tall)
-  const rLabel       = 168;  // month label radius
+  const rHole       = 100;
+  const rArcInner   = 105;
+  const rArcOuter   = 128;
+  const rMonthSeg   = 136;
+  const rDayInner   = 142;
+  const rDayOuter   = 148;
+  const rWeekInner  = 151;
+  const rWeekOuter  = 161;
+  const rMonthInner = 164;
+  const rMonthOuter = 179;
+  const rLabel      = 196;
 
   function mk(tag, attrs) {
     const el = document.createElementNS(ns, tag);
@@ -514,7 +459,6 @@ document.getElementById('month-toggle-track').addEventListener('click', () => {
     return el;
   }
 
-  // angle 0 = top (Jan 1, 12 o'clock), clockwise
   function polar(angle, r) {
     return { x: cx + r * Math.sin(angle), y: cy - r * Math.cos(angle) };
   }
@@ -524,67 +468,55 @@ document.getElementById('month-toggle-track').addEventListener('click', () => {
   const totalMs   = yearEnd - yearStart;
   const totalDays = Math.round(totalMs / 86400000);
 
-  function dayAngle(doy) { // doy: 0-indexed day of year
-    return (doy / totalDays) * 2 * Math.PI;
-  }
-  function dateAngle(d) {
-    return ((d - yearStart) / totalMs) * 2 * Math.PI;
-  }
+  function dayAngle(doy) { return (doy / totalDays) * 2 * Math.PI; }
+  function dateAngle(d)  { return ((d - yearStart) / totalMs) * 2 * Math.PI; }
 
-  // Arc path between two angles and two radii (annular sector)
-  function annularArc(a1, a2, rInner, rOuter) {
-    const p1=polar(a1,rOuter), p2=polar(a2,rOuter);
-    const p3=polar(a2,rInner), p4=polar(a1,rInner);
+  function annularArc(a1, a2, rIn, rOut) {
+    const p1=polar(a1,rOut), p2=polar(a2,rOut), p3=polar(a2,rIn), p4=polar(a1,rIn);
     const lg = (a2-a1) > Math.PI ? 1 : 0;
-    return `M${p1.x} ${p1.y} A${rOuter} ${rOuter} 0 ${lg} 1 ${p2.x} ${p2.y} L${p3.x} ${p3.y} A${rInner} ${rInner} 0 ${lg} 0 ${p4.x} ${p4.y}Z`;
+    return `M${p1.x} ${p1.y} A${rOut} ${rOut} 0 ${lg} 1 ${p2.x} ${p2.y} L${p3.x} ${p3.y} A${rIn} ${rIn} 0 ${lg} 0 ${p4.x} ${p4.y}Z`;
   }
 
-  // ── Outer guide ring ──
-  svg.appendChild(mk('circle', {cx, cy, r: rMonthOuter+22, fill:'none', stroke:'rgba(255,255,255,0.06)', 'stroke-width':'0.5'}));
+  // Outer guide ring
+  svg.appendChild(mk('circle', {cx, cy, r: rMonthOuter+20, fill:'none', stroke:'rgba(255,255,255,0.06)', 'stroke-width':'0.5'}));
 
-  // ── Center hole ──
+  // Center hole
   svg.appendChild(mk('circle', {cx, cy, r: rHole, fill:'#161616', stroke:'rgba(255,255,255,0.08)', 'stroke-width':'0.5'}));
 
-  // ── Month colored arc segments (between rArcOuter and rMonthSeg) ──
+  // Month colored segments
   const daysInMonth = [31, 28+(new Date(year,1,29).getMonth()===1?1:0), 31,30,31,30,31,31,30,31,30,31];
   let dAccum = 0;
   daysInMonth.forEach((days, m) => {
-    const a1 = dayAngle(dAccum);
-    const a2 = dayAngle(dAccum + days);
+    const a1 = dayAngle(dAccum), a2 = dayAngle(dAccum + days);
     const hex = MONTH_COLORS[m];
     const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
-    const fill = `rgba(${r},${g},${b},0.22)`;
     svg.appendChild(mk('path', {
       d: annularArc(a1, a2, rArcOuter, rMonthSeg),
-      fill, stroke:'#161616', 'stroke-width':'0.6'
+      fill: `rgba(${r},${g},${b},0.22)`,
+      stroke: '#161616', 'stroke-width': '0.6'
     }));
     dAccum += days;
   });
 
-  // ── Filled progress arc (Jan 1 → today), sits between rArcInner and rArcOuter ──
+  // Filled progress arc
   const todayAngle = dateAngle(now);
   if (todayAngle > 0.005) {
     svg.appendChild(mk('path', {
       d: annularArc(0, todayAngle, rArcInner, rArcOuter),
-      fill: 'rgba(255,255,255,0.20)',
-      stroke: 'none'
+      fill: 'rgba(255,255,255,0.20)', stroke: 'none'
     }));
   }
 
-  // ── Day ticks — past days filled (solid arc per day gap), future just a faint tick ──
-  const todayDoy = Math.floor((now - yearStart) / 86400000); // 0-indexed, = days completed
+  // Day ticks — past days filled as solid arc slices, future as tick lines
+  const todayDoy = Math.floor((now - yearStart) / 86400000);
   for (let d = 0; d < totalDays; d++) {
-    const a1 = dayAngle(d);
-    const a2 = dayAngle(d + 1);
+    const a1 = dayAngle(d), a2 = dayAngle(d + 1);
     if (d < todayDoy) {
-      // Past day: fill the whole gap between day ticks with solid color
       svg.appendChild(mk('path', {
         d: annularArc(a1, a2, rDayInner, rDayOuter),
-        fill: 'rgba(255,255,255,0.55)',
-        stroke: 'none'
+        fill: 'rgba(255,255,255,0.55)', stroke: 'none'
       }));
     } else {
-      // Future day: same thin tick line
       const p1 = polar(a1, rDayInner), p2 = polar(a1, rDayOuter);
       svg.appendChild(mk('line', {
         x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
@@ -592,70 +524,62 @@ document.getElementById('month-toggle-track').addEventListener('click', () => {
       }));
     }
   }
-  // closing tick at Jan 1 (top)
-  const p1t = polar(0, rDayInner), p2t = polar(0, rDayOuter);
-  svg.appendChild(mk('line', {x1:p1t.x, y1:p1t.y, x2:p2t.x, y2:p2t.y, stroke:'rgba(255,255,255,0.35)', 'stroke-width':'0.6'}));
+  // Jan 1 closing tick
+  const ptA = polar(0, rDayInner), ptB = polar(0, rDayOuter);
+  svg.appendChild(mk('line', {x1:ptA.x, y1:ptA.y, x2:ptB.x, y2:ptB.y, stroke:'rgba(255,255,255,0.35)', 'stroke-width':'0.6'}));
 
-  // ── Week ticks ──
+  // Week ticks
   for (let w = 1; w <= total; w++) {
     const ws = weekStart(year, w);
     const angle = dateAngle(ws < yearStart ? yearStart : ws);
     const p1 = polar(angle, rWeekInner), p2 = polar(angle, rWeekOuter);
     svg.appendChild(mk('line', {
       x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
-      stroke:'rgba(255,255,255,0.5)', 'stroke-width':'1',
-      'stroke-linecap':'round'
+      stroke:'rgba(255,255,255,0.5)', 'stroke-width':'1', 'stroke-linecap':'round'
     }));
   }
 
-  // ── Month ticks + labels ──
+  // Month ticks + labels
   let mAccum = 0;
   daysInMonth.forEach((days, m) => {
     const angle = dayAngle(mAccum);
     const p1 = polar(angle, rMonthInner), p2 = polar(angle, rMonthOuter);
-    const isPastMonth = m <= currentMonth;
     svg.appendChild(mk('line', {
       x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
-      stroke: 'rgba(255,255,255,0.7)',
-      'stroke-width':'1.5', 'stroke-linecap':'round'
+      stroke:'rgba(255,255,255,0.7)', 'stroke-width':'1.5', 'stroke-linecap':'round'
     }));
-
-    // Label — rotated tangentially so it follows the circle
     const lp = polar(angle, rLabel);
     const deg = angle * 180 / Math.PI;
     const txt = mk('text', {
-      x: lp.x, y: lp.y,
+      x:lp.x, y:lp.y,
       'text-anchor':'middle', 'dominant-baseline':'middle',
       'font-family':'Inter, system-ui, sans-serif',
-      'font-size':'10', 'font-weight':'500',
-      fill: 'rgba(255,255,255,0.65)',
+      'font-size':'9.5', 'font-weight':'500',
+      fill:'rgba(255,255,255,0.65)',
       transform:`rotate(${deg},${lp.x},${lp.y})`
     });
     txt.textContent = MONTHS[m];
     svg.appendChild(txt);
-
     mAccum += days;
   });
 
-  // ── Hand / needle ──
+  // Needle
   const hBase = polar(todayAngle, rHole - 6);
   const hTip  = polar(todayAngle, rMonthOuter + 6);
   svg.appendChild(mk('line', {
     x1:hBase.x, y1:hBase.y, x2:hTip.x, y2:hTip.y,
     stroke:'rgba(255,255,255,0.95)', 'stroke-width':'1.5', 'stroke-linecap':'round'
   }));
-  // tip dot
   svg.appendChild(mk('circle', {cx:hTip.x, cy:hTip.y, r:'3', fill:'#fff'}));
-  // center pivot dot
   svg.appendChild(mk('circle', {cx, cy, r:'4', fill:'rgba(255,255,255,0.5)'}));
 
-  // ── Center text: day N of 365 ──
+  // Center text
   const dayOfYear = todayDoy + 1;
   const dTxt = mk('text', {
-    x:cx, y:cy+28,
+    x:cx, y:cy+24,
     'text-anchor':'middle', 'dominant-baseline':'middle',
     'font-family':'Inter, system-ui, sans-serif',
-    'font-size':'12', 'font-weight':'400', fill:'rgba(255,255,255,0.35)'
+    'font-size':'11', 'font-weight':'400', fill:'rgba(255,255,255,0.35)'
   });
   dTxt.textContent = 'day ' + dayOfYear + ' of ' + totalDays;
   svg.appendChild(dTxt);
